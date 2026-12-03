@@ -92,9 +92,16 @@
   }
 
   @media @bp-md {
-    justify-self: start;
+    justify-self: center;
     max-width: 320px;
     order: -1;
+
+    figcaption {
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
   }
 }
 
