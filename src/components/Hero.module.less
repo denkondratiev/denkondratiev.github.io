@@ -172,7 +172,7 @@
   background-image: var(--front);
   background-position-y: 30%;
   transform: translateZ(calc(var(--w) / 2));
-  filter: grayscale(1) contrast(1.05);
+  filter: brightness(1);
   // Visible again the moment its slat starts rotating back.
   transition:
     filter var(--dur) @ease var(--back-delay),
@@ -215,7 +215,7 @@
   }
 
   .face-front {
-    filter: grayscale(1) brightness(0.35);
+    filter: brightness(0.35);
     opacity: 0;
     transition:
       filter var(--dur) @ease var(--fwd-delay),
