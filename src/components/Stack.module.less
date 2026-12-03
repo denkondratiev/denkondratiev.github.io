@@ -1,0 +1,48 @@
+@import (reference) '../styles/tokens.less';
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 28px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media @bp-sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.title {
+  .label();
+  color: @ink;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  li {
+    padding: 4px 12px;
+    border: 1px solid @ink;
+    border-radius: 99px;
+    font-size: 13px;
+    transition:
+      background 0.2s,
+      color 0.2s;
+
+    &:hover {
+      background: @accent;
+      border-color: @accent;
+      color: #fff;
+    }
+  }
+
+  .primary {
+    background: @ink;
+    color: @bg;
+  }
+}

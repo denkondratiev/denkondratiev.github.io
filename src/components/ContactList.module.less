@@ -1,0 +1,95 @@
+@import (reference) '../styles/tokens.less';
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.item {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid @ink;
+  border-radius: 12px;
+  overflow: hidden;
+  background: @bg;
+  transition:
+    box-shadow 0.25s @ease,
+    transform 0.25s @ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 @accent;
+  }
+
+  // Email is the primary contact: inverted colours.
+  &:first-child {
+    background: @ink;
+    color: @bg;
+
+    .label {
+      color: fade(@bg, 60%);
+    }
+  }
+}
+
+.link {
+  .focus-ring();
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.icon {
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.label {
+  font-family: @font-mono;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: @muted;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.copy {
+  .focus-ring();
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid fade(@bg, 25%);
+  background: transparent;
+  color: @accent;
+  font-family: @font-mono;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: @accent;
+    color: #fff;
+  }
+}
+
+@media @bp-sm {
+  .item {
+    flex: 1 1 100%;
+  }
+
+  .link {
+    flex: 1;
+  }
+}

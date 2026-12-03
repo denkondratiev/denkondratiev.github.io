@@ -1,0 +1,317 @@
+@import (reference) '../styles/tokens.less';
+
+.hero {
+  .container();
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+  padding-block: clamp(28px, 5vh, 52px) clamp(28px, 4.5vh, 44px);
+  border-bottom: 1px solid @line;
+
+  @media @bp-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  .label();
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+
+.status {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #1fbf6b;
+  box-shadow: 0 0 0 4px fade(#1fbf6b, 18%);
+}
+
+.title {
+  margin-top: 20px;
+  font-family: @font-display;
+  font-weight: 400;
+  font-size: clamp(46px, 6.4vw, 92px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+
+  em {
+    color: @accent;
+  }
+}
+
+.intro {
+  margin-top: 22px;
+  max-width: 600px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: #2b2b30;
+  text-wrap: pretty;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-family: @font-mono;
+  font-size: 12px;
+  color: @muted;
+
+  li::before {
+    content: '+ ';
+    color: @accent;
+  }
+}
+
+.photo {
+  position: relative;
+  max-width: 340px;
+  justify-self: end;
+  width: 100%;
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    font-family: @font-mono;
+    font-size: 11px;
+    color: @muted;
+
+    span {
+      color: @ink;
+    }
+  }
+
+  @media @bp-md {
+    justify-self: start;
+    max-width: 320px;
+    order: -1;
+  }
+}
+
+// ---------- Trivision portrait (pure CSS 3D slats) ----------
+
+.frame {
+  .focus-ring();
+  --dur: 0.7s;
+  --stagger: 55ms;
+
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: @ink;
+  cursor: pointer;
+  container-type: inline-size;
+  perspective: 1400px;
+
+  // Seamless underlay of the back photo: fades in once the slats have landed,
+  // hiding sub-pixel seams between the rotated prisms.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--back) no-repeat;
+    background-size: 100cqw auto;
+    background-position: 0 35%;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+}
+
+.slat {
+  --w: calc(100cqw / var(--n));
+
+  position: relative;
+  flex: 1 0 0;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--w) / -2)) rotateY(0deg);
+  // On leave, the wave runs back from right to left.
+  transition: transform var(--dur) cubic-bezier(0.65, 0, 0.25, 1.25);
+  transition-delay: calc((var(--n) - 1 - var(--i)) * var(--stagger));
+}
+
+.face-front,
+.face-side {
+  position: absolute;
+  inset: 0;
+  // +1px overlap hides hairline seams between slats.
+  width: calc(var(--w) + 1px);
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+  background-size: 100cqw auto;
+  background-position-x: calc(var(--i) * var(--w) * -1);
+  // Delay of this slat when rotating back (right-to-left wave).
+  --back-delay: calc((var(--n) - 1 - var(--i)) * var(--stagger));
+  // Delay of this slat when flipping (left-to-right wave).
+  --fwd-delay: calc(var(--i) * var(--stagger));
+}
+
+.face-front {
+  background-image: var(--front);
+  background-position-y: 30%;
+  transform: translateZ(calc(var(--w) / 2));
+  filter: grayscale(1) contrast(1.05);
+  // Visible again the moment its slat starts rotating back.
+  transition:
+    filter var(--dur) @ease var(--back-delay),
+    opacity 0s var(--back-delay);
+}
+
+.face-side {
+  background-image: var(--back);
+  background-position-y: 35%;
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  filter: brightness(0.45);
+  // A face at exactly 90° still paints a 1px edge line, so the face that ends
+  // up edge-on is hidden once its slat has finished rotating.
+  opacity: 0;
+  transition:
+    filter var(--dur) @ease var(--back-delay),
+    opacity 0s calc(var(--back-delay) + var(--dur));
+}
+
+// Corners stay rounded while slats rotate in 3D.
+.slat:first-child .face-front,
+.slat:first-child .face-side {
+  border-radius: 4px 0 0 4px;
+}
+
+.slat:last-child .face-front,
+.slat:last-child .face-side {
+  border-radius: 0 4px 4px 0;
+}
+
+.flipped() {
+  &::before {
+    opacity: 1;
+    transition: opacity 0.2s calc(var(--dur) * 0.85 + (var(--n) - 1) * var(--stagger));
+  }
+
+  .slat {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(-90deg);
+    transition-delay: calc(var(--i) * var(--stagger));
+  }
+
+  .face-front {
+    filter: grayscale(1) brightness(0.35);
+    opacity: 0;
+    transition:
+      filter var(--dur) @ease var(--fwd-delay),
+      opacity 0s calc(var(--fwd-delay) + var(--dur));
+  }
+
+  .face-side {
+    filter: none;
+    opacity: 1;
+    transition:
+      filter var(--dur) @ease var(--fwd-delay),
+      opacity 0s var(--fwd-delay);
+  }
+}
+
+@media (hover: hover) {
+  .frame:hover {
+    .flipped();
+  }
+}
+
+.frame[data-flipped] {
+  .flipped();
+}
+
+// ---------- hint pill ----------
+
+.hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: @bg;
+  color: @ink;
+  font-family: @font-mono;
+  font-size: 11px;
+  pointer-events: none;
+  transition: background 0.3s;
+
+  &::before {
+    content: 'hover me';
+  }
+
+  @media (hover: none) {
+    &::before {
+      content: 'tap me';
+    }
+  }
+}
+
+@media (hover: hover) {
+  .frame:hover .hint {
+    background: @ink;
+    color: @bg;
+
+    &::before {
+      content: 'after hours ✦';
+    }
+  }
+}
+
+.frame[data-flipped] .hint {
+  background: @ink;
+  color: @bg;
+
+  &::before {
+    content: 'after hours ✦';
+  }
+}
+
+// ---------- reduced motion: plain swap, no 3D ----------
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    --dur: 0.25s;
+    --stagger: 0ms;
+  }
+
+  .slat {
+    transform: none !important;
+    transition: none;
+  }
+
+  .face-front,
+  .face-side {
+    transform: none !important;
+    transition: opacity 0.25s;
+  }
+
+  .face-side {
+    opacity: 0;
+    filter: none;
+  }
+
+  @media (hover: hover) {
+    .frame:hover .face-side {
+      opacity: 1;
+    }
+  }
+
+  .frame[data-flipped] .face-side {
+    opacity: 1;
+  }
+}

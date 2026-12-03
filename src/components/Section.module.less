@@ -1,0 +1,26 @@
+@import (reference) '../styles/tokens.less';
+
+.section {
+  .split-section();
+}
+
+.label {
+  .label();
+  display: flex;
+  gap: 10px;
+  align-self: start;
+  position: sticky;
+  top: 88px;
+
+  @media @bp-md {
+    position: static;
+  }
+}
+
+.index {
+  color: @accent;
+}
+
+.body {
+  min-width: 0;
+}

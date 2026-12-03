@@ -1,0 +1,64 @@
+// Design tokens (concept A — Editorial Light).
+// Import with (reference) inside modules: @import (reference) '../styles/tokens.less';
+
+@bg: #faf8f5;
+@ink: #16161a;
+@muted: #6b6b70;
+@line: #e6e2dc;
+@accent: #ff5a1f;
+@accent-soft: fade(@accent, 28%);
+@link: #2f4bff;
+
+@font-display: 'Instrument Serif', Georgia, serif;
+@font-text: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+@font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+@container: 1200px;
+@gutter: clamp(20px, 4vw, 48px);
+@label-col: 180px;
+
+@bp-md: ~'(max-width: 900px)';
+@bp-sm: ~'(max-width: 600px)';
+
+@ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+// ---------- mixins ----------
+
+.container() {
+  width: 100%;
+  max-width: @container + 2 * 48px;
+  margin-inline: auto;
+  padding-inline: @gutter;
+}
+
+.label() {
+  font-family: @font-mono;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @muted;
+}
+
+// Section with a label column on the left and content on the right.
+.split-section() {
+  .container();
+  display: grid;
+  grid-template-columns: @label-col 1fr;
+  gap: 32px;
+  padding-block: clamp(28px, 3.4vw, 44px);
+  border-bottom: 1px solid @line;
+
+  @media @bp-md {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.focus-ring() {
+  &:focus-visible {
+    outline: 2px solid @accent;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}

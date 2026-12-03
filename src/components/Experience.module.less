@@ -1,0 +1,71 @@
+@import (reference) '../styles/tokens.less';
+
+.job {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding-block: 16px;
+  border-top: 1px dashed @line;
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  @media @bp-sm {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: @font-mono;
+  font-size: 12px;
+  padding-top: 4px;
+
+  @media @bp-sm {
+    flex-direction: row;
+    gap: 12px;
+  }
+}
+
+.place {
+  color: @muted;
+}
+
+.role {
+  font-family: @font-display;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.company {
+  margin-top: 2px;
+  font-size: 14px;
+  color: @muted;
+}
+
+.points {
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3a3a40;
+
+  li {
+    position: relative;
+    padding-left: 18px;
+
+    &::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: @accent;
+    }
+  }
+}
